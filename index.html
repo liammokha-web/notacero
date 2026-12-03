@@ -63,6 +63,11 @@ label{font-size:14px;color:var(--dim);display:block;margin-bottom:5px}
 .sz button{flex:1;background:#0f0f12;color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:14px;cursor:pointer;font-family:inherit}
 .sz button.on{border-color:var(--gold);background:#231d12}
 .sz button small{display:block;color:var(--gold2);font-weight:700;font-size:14px}
+.notas{background:#0f0f12;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:2px 0 0}
+.notas summary{font-size:13px;color:var(--gold2);font-weight:700}
+.notas ul{list-style:none;margin-top:6px;display:grid;gap:5px}
+.notas li{font-size:12.5px;color:var(--cream);line-height:1.3}
+.notas li b{display:block;color:var(--gold);font-size:11px;letter-spacing:.6px;text-transform:uppercase}
 .add{margin-top:8px;width:100%;background:var(--cream);color:#111;border:0;border-radius:10px;padding:10px;font-weight:800;cursor:pointer;font-size:15px}
 .steps{display:grid;gap:12px}
 @media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -200,14 +205,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--dim);fon
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CATÁLOGO: edita aquí precios y stock (stock: true = disponible) ===== */
+/* ===== CATÁLOGO: edita aquí precios, notas y stock (stock: true = disponible; notas = [salida, corazón, fondo]) ===== */
 const PERFUMES = [
-  { id:"vulcan", nombre:"Vulcan Feu",          marca:"French Avenue", desc:"Frutal y con presencia. El del verano.", p5:3500, p10:5500, img:"img/vulcan.jpg", contain:true, stock:true },
-  { id:"nitro",  nombre:"Nitro Red Intensely", marca:"Dumont",        desc:"Intenso y dura harto. Para salir de carrete.", p5:4500, p10:8000, img:"img/nitro.jpg", stock:true },
-  { id:"amber",  nombre:"Amber Oud Gold",      marca:"Al Haramain",   desc:"Dulce, frutal y potente. Te preguntan qué perfume es.", p5:5000, p10:8500, img:"img/amber.jpg", stock:true },
-  { id:"liquid", nombre:"Liquid Brun",         marca:"French Avenue", desc:"Dulce, de canela. El viral.", p5:4000, p10:7000, img:"img/liquid.jpg", stock:true },
-  { id:"bling",  nombre:"Club de Nuit Bling",  marca:"Armaf",         desc:"Frutal y dulce.", p5:4500, p10:8000, img:"img/bling.jpg", stock:true },
-  { id:"rave",   nombre:"Rave Now",            marca:"Lattafa",       desc:"Fresco, frutal y con mucha presencia.", p5:3000, p10:4500, img:"img/rave.jpg", contain:true, stock:true },
+  { id:"vulcan", nombre:"Vulcan Feu",          marca:"French Avenue", desc:"Frutal y con presencia. El del verano.", p5:3500, p10:5500, img:"img/vulcan.jpg", contain:true, notas:["Mango · Limón · Jengibre","Jazmín · Cedro","Ámbar · Almizcle"], stock:true },
+  { id:"nitro",  nombre:"Nitro Red Intensely", marca:"Dumont",        desc:"Intenso y dura harto. Para salir de carrete.", p5:4500, p10:8000, img:"img/nitro.jpg", notas:["Durazno · Manzana · Melón","Ámbar · Sal marina · Cedro","Pachulí · Sándalo · Musgo"], stock:true },
+  { id:"amber",  nombre:"Amber Oud Gold",      marca:"Al Haramain",   desc:"Dulce, frutal y potente. Te preguntan qué perfume es.", p5:5000, p10:8500, img:"img/amber.jpg", notas:["Bergamota · Notas verdes","Melón · Piña · Ámbar","Almizcle · Vainilla · Maderas"], stock:true },
+  { id:"liquid", nombre:"Liquid Brun",         marca:"French Avenue", desc:"Dulce, de canela. El viral.", p5:4000, p10:7000, img:"img/liquid.jpg", notas:["Canela · Cardamomo · Bergamota","Vainilla Bourbon · Elemí","Praliné · Ambroxán · Maderas"], stock:true },
+  { id:"bling",  nombre:"Club de Nuit Bling",  marca:"Armaf",         desc:"Frutal y dulce.", p5:4500, p10:8000, img:"img/bling.jpg", notas:["Cítricos","Acorde floral · Stardust","Vainilla · Maderas suaves"], stock:true },
+  { id:"rave",   nombre:"Rave Now",            marca:"Lattafa",       desc:"Fresco, frutal y con mucha presencia.", p5:3000, p10:4500, img:"img/rave.jpg", contain:true, notas:["Piña · Bergamota · Grosella negra · Manzana","Abedul · Jazmín · Pachulí · Rosa","Musgo de roble · Almizcle · Ámbar gris"], stock:true },
 ];
 const PROMO_PRECIO = 8000;            // precio máximo de la promo 2 × 5 ml
 const INSTAGRAM = "notacero.decants"; // cuenta que recibe los pedidos
@@ -222,6 +227,7 @@ const disp = PERFUMES.filter(p => p.stock);
 function cardHTML(p){
   return `<article class="card"><div class="ph ${p.contain?'contain':''}"><img src="${p.img}" alt="${p.nombre}" loading="lazy"></div>
   <div class="in"><span class="br">${p.marca}</span><h4>${p.nombre}</h4><p class="ds">${p.desc}</p>
+  <details class="notas"><summary>Ver notas</summary><ul><li><b>Salida</b>${p.notas[0]}</li><li><b>Corazón</b>${p.notas[1]}</li><li><b>Fondo</b>${p.notas[2]}</li></ul></details>
   <div class="sz" data-id="${p.id}"><button class="on" data-ml="5">5 ml<small>${clp(p.p5)}</small></button><button data-ml="10">10 ml<small>${clp(p.p10)}</small></button></div>
   <button class="add" onclick="addItem('${p.id}')">Agregar</button></div></article>`;
 }
